@@ -1,0 +1,43 @@
+{
+  "_note": "Synthetic data. The vendors, amounts, incidents and prices are invented for this exercise; they describe no real company.",
+  "today": "2026-12-04",
+  "vendors": {
+    "nube-andes": {
+      "label": "Nube Andes (hosting en la nube)",
+      "aliases": ["nube andes", "nube-andes", "nubeandes"],
+      "contract": {"renewal_date": "2027-02-28", "notice_days": 60, "auto_renew": true, "penalty_pct": 15, "sla_uptime_pct": 99.9},
+      "spend_monthly_clp": [3900000, 3900000, 4000000, 4000000, 4100000, 4200000, 4200000, 4300000, 4400000, 4500000, 4600000, 4700000],
+      "incidents": [
+        {"date": "2026-01-14", "minutes_down": 45},
+        {"date": "2026-03-02", "minutes_down": 120},
+        {"date": "2026-05-19", "minutes_down": 200},
+        {"date": "2026-08-07", "minutes_down": 75},
+        {"date": "2026-10-21", "minutes_down": 160}
+      ],
+      "market": {"benchmark_monthly_clp": 3900000, "cache": {"benchmark_monthly_clp": 3800000, "age_days": 95}}
+    },
+    "facturacion-sur": {
+      "label": "Facturación Sur (software de facturación)",
+      "aliases": ["facturacion sur", "facturación sur", "facturacion-sur"],
+      "contract": {"renewal_date": "2027-06-30", "notice_days": 30, "auto_renew": true, "penalty_pct": 5, "sla_uptime_pct": 99.5},
+      "spend_monthly_clp": [1180000, 1200000, 1200000, 1200000, 1200000, 1200000, 1200000, 1200000, 1200000, 1200000, 1200000, 1200000],
+      "incidents": [
+        {"date": "2026-04-11", "minutes_down": 60},
+        {"date": "2026-09-30", "minutes_down": 60}
+      ],
+      "market": {"benchmark_monthly_clp": 1250000, "cache": {"benchmark_monthly_clp": 1240000, "age_days": 95}}
+    },
+    "soporte-cordillera": {
+      "label": "Soporte Cordillera (mesa de ayuda externa)",
+      "aliases": ["soporte cordillera", "soporte-cordillera", "cordillera"],
+      "contract": {"renewal_date": "2026-12-20", "notice_days": 90, "auto_renew": true, "penalty_pct": 25, "sla_uptime_pct": 99.9},
+      "spend_monthly_clp": [2000000, 2000000, 2100000, 2100000, 2200000, 2300000, 2300000, 2400000, 2500000, 2600000, 2600000, 2600000],
+      "incidents": [
+        {"date": "2026-02-03", "minutes_down": 700},
+        {"date": "2026-06-25", "minutes_down": 900},
+        {"date": "2026-11-09", "minutes_down": 400}
+      ],
+      "market": {"benchmark_monthly_clp": 2000000, "cache": {"benchmark_monthly_clp": 2050000, "age_days": 95}}
+    }
+  }
+}

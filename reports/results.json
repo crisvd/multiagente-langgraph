@@ -1,0 +1,893 @@
+{
+  "scenarios": [
+    {
+      "id": "S01",
+      "title": "no faults",
+      "passed": true,
+      "got": {
+        "status": "complete",
+        "rounds": 1,
+        "attempts": 4,
+        "decision": "RENEGOCIAR",
+        "tasks": 4
+      },
+      "expected": {
+        "status": "complete",
+        "rounds": 1,
+        "attempts": 4,
+        "decision": "RENEGOCIAR",
+        "tasks": 4
+      },
+      "diffs": {},
+      "audit": []
+    },
+    {
+      "id": "S02",
+      "title": "one worker crashes once",
+      "passed": true,
+      "got": {
+        "status": "complete",
+        "rounds": 1,
+        "attempts": 5,
+        "decision": "RENEGOCIAR",
+        "tasks": 4
+      },
+      "expected": {
+        "status": "complete",
+        "rounds": 1,
+        "attempts": 5,
+        "decision": null,
+        "tasks": null
+      },
+      "diffs": {},
+      "audit": []
+    },
+    {
+      "id": "S03",
+      "title": "one worker hangs once",
+      "passed": true,
+      "got": {
+        "status": "complete",
+        "rounds": 1,
+        "attempts": 5,
+        "decision": "RENEGOCIAR",
+        "tasks": 4
+      },
+      "expected": {
+        "status": "complete",
+        "rounds": 1,
+        "attempts": 5,
+        "decision": null,
+        "tasks": null
+      },
+      "diffs": {},
+      "audit": []
+    },
+    {
+      "id": "S04",
+      "title": "one worker returns garbage once",
+      "passed": true,
+      "got": {
+        "status": "complete",
+        "rounds": 1,
+        "attempts": 5,
+        "decision": "RENEGOCIAR",
+        "tasks": 4
+      },
+      "expected": {
+        "status": "complete",
+        "rounds": 1,
+        "attempts": 5,
+        "decision": null,
+        "tasks": null
+      },
+      "diffs": {},
+      "audit": []
+    },
+    {
+      "id": "S05",
+      "title": "a slow reply is NOT a failure",
+      "passed": true,
+      "got": {
+        "status": "complete",
+        "rounds": 1,
+        "attempts": 4,
+        "decision": "RENEGOCIAR",
+        "tasks": 4
+      },
+      "expected": {
+        "status": "complete",
+        "rounds": 1,
+        "attempts": 4,
+        "decision": null,
+        "tasks": null
+      },
+      "diffs": {},
+      "audit": []
+    },
+    {
+      "id": "S06",
+      "title": "live market source down, cache works",
+      "passed": true,
+      "got": {
+        "status": "degraded",
+        "rounds": 1,
+        "attempts": 7,
+        "decision": "RENEGOCIAR",
+        "tasks": 4
+      },
+      "expected": {
+        "status": "degraded",
+        "rounds": 1,
+        "attempts": 7,
+        "decision": null,
+        "tasks": null
+      },
+      "diffs": {},
+      "audit": []
+    },
+    {
+      "id": "S07",
+      "title": "market live AND cache down",
+      "passed": true,
+      "got": {
+        "status": "degraded",
+        "rounds": 1,
+        "attempts": 7,
+        "decision": null,
+        "tasks": 4
+      },
+      "expected": {
+        "status": "degraded",
+        "rounds": 1,
+        "attempts": 7,
+        "decision": null,
+        "tasks": null
+      },
+      "diffs": {},
+      "audit": []
+    },
+    {
+      "id": "S08",
+      "title": "contract worker down (no cache for it)",
+      "passed": true,
+      "got": {
+        "status": "degraded",
+        "rounds": 1,
+        "attempts": 6,
+        "decision": null,
+        "tasks": 4
+      },
+      "expected": {
+        "status": "degraded",
+        "rounds": 1,
+        "attempts": 6,
+        "decision": null,
+        "tasks": null
+      },
+      "diffs": {},
+      "audit": []
+    },
+    {
+      "id": "S09",
+      "title": "two workers down",
+      "passed": true,
+      "got": {
+        "status": "degraded",
+        "rounds": 1,
+        "attempts": 8,
+        "decision": null,
+        "tasks": 4
+      },
+      "expected": {
+        "status": "degraded",
+        "rounds": 1,
+        "attempts": 8,
+        "decision": null,
+        "tasks": null
+      },
+      "diffs": {},
+      "audit": []
+    },
+    {
+      "id": "S10",
+      "title": "every worker down",
+      "passed": true,
+      "got": {
+        "status": "escalated",
+        "rounds": 1,
+        "attempts": 13,
+        "decision": null,
+        "tasks": 4
+      },
+      "expected": {
+        "status": "escalated",
+        "rounds": 1,
+        "attempts": 13,
+        "decision": null,
+        "tasks": null
+      },
+      "diffs": {},
+      "audit": []
+    },
+    {
+      "id": "S11",
+      "title": "planner fails, question needs 1 dimension",
+      "passed": true,
+      "got": {
+        "status": "complete",
+        "rounds": 1,
+        "attempts": 4,
+        "decision": "RENEGOCIAR",
+        "tasks": 4
+      },
+      "expected": {
+        "status": "complete",
+        "rounds": 1,
+        "attempts": 4,
+        "decision": null,
+        "tasks": 4
+      },
+      "diffs": {},
+      "audit": []
+    },
+    {
+      "id": "S11b",
+      "title": "same question, planner healthy",
+      "passed": true,
+      "got": {
+        "status": "complete",
+        "rounds": 1,
+        "attempts": 1,
+        "decision": null,
+        "tasks": 1
+      },
+      "expected": {
+        "status": "complete",
+        "rounds": 1,
+        "attempts": 1,
+        "decision": null,
+        "tasks": 1
+      },
+      "diffs": {},
+      "audit": []
+    },
+    {
+      "id": "S12",
+      "title": "synthesizer invents a claim once",
+      "passed": true,
+      "got": {
+        "status": "complete",
+        "rounds": 2,
+        "attempts": 4,
+        "decision": "RENEGOCIAR",
+        "tasks": 4
+      },
+      "expected": {
+        "status": "complete",
+        "rounds": 2,
+        "attempts": 4,
+        "decision": null,
+        "tasks": null
+      },
+      "diffs": {},
+      "audit": []
+    },
+    {
+      "id": "S13",
+      "title": "synthesizer invents a claim every time",
+      "passed": true,
+      "got": {
+        "status": "escalated",
+        "rounds": 3,
+        "attempts": 4,
+        "decision": null,
+        "tasks": 4
+      },
+      "expected": {
+        "status": "escalated",
+        "rounds": 3,
+        "attempts": 4,
+        "decision": null,
+        "tasks": null
+      },
+      "diffs": {},
+      "audit": []
+    },
+    {
+      "id": "S14",
+      "title": "invented claim AND a dimension is down",
+      "passed": true,
+      "got": {
+        "status": "degraded",
+        "rounds": 2,
+        "attempts": 7,
+        "decision": null,
+        "tasks": 4
+      },
+      "expected": {
+        "status": "degraded",
+        "rounds": 2,
+        "attempts": 7,
+        "decision": null,
+        "tasks": null
+      },
+      "diffs": {},
+      "audit": []
+    },
+    {
+      "id": "S15",
+      "title": "unknown vendor",
+      "passed": true,
+      "got": {
+        "status": "out_of_scope",
+        "rounds": 0,
+        "attempts": 0,
+        "decision": null,
+        "tasks": 0
+      },
+      "expected": {
+        "status": "out_of_scope",
+        "rounds": 0,
+        "attempts": 0,
+        "decision": null,
+        "tasks": 0
+      },
+      "diffs": {},
+      "audit": []
+    },
+    {
+      "id": "S16",
+      "title": "question outside the scope",
+      "passed": true,
+      "got": {
+        "status": "out_of_scope",
+        "rounds": 0,
+        "attempts": 0,
+        "decision": null,
+        "tasks": 0
+      },
+      "expected": {
+        "status": "out_of_scope",
+        "rounds": 0,
+        "attempts": 0,
+        "decision": null,
+        "tasks": 0
+      },
+      "diffs": {},
+      "audit": []
+    },
+    {
+      "id": "S17",
+      "title": "closed notice window",
+      "passed": true,
+      "got": {
+        "status": "complete",
+        "rounds": 1,
+        "attempts": 4,
+        "decision": "NO RENOVAR",
+        "tasks": 4
+      },
+      "expected": {
+        "status": "complete",
+        "rounds": 1,
+        "attempts": 4,
+        "decision": "NO RENOVAR",
+        "tasks": 4
+      },
+      "diffs": {},
+      "audit": []
+    },
+    {
+      "id": "S18",
+      "title": "healthy vendor",
+      "passed": true,
+      "got": {
+        "status": "complete",
+        "rounds": 1,
+        "attempts": 4,
+        "decision": "RENOVAR",
+        "tasks": 4
+      },
+      "expected": {
+        "status": "complete",
+        "rounds": 1,
+        "attempts": 4,
+        "decision": "RENOVAR",
+        "tasks": 4
+      },
+      "diffs": {},
+      "audit": []
+    }
+  ],
+  "chaos": [
+    {
+      "mode": "independent",
+      "rate": 0.1,
+      "config": "A naive",
+      "runs": 200,
+      "complete": 134,
+      "degraded": 0,
+      "escalated": 0,
+      "failed": 66,
+      "silent_wrong": 15,
+      "recommended": 119,
+      "violation_kinds": {
+        "unsupported_claim": 15
+      },
+      "mean_tool_calls": 4,
+      "mean_seconds": 0.012
+    },
+    {
+      "mode": "independent",
+      "rate": 0.1,
+      "config": "B +isolation",
+      "runs": 200,
+      "complete": 134,
+      "degraded": 66,
+      "escalated": 0,
+      "failed": 0,
+      "silent_wrong": 21,
+      "recommended": 119,
+      "violation_kinds": {
+        "unsupported_claim": 21,
+        "premature_recommendation": 6
+      },
+      "mean_tool_calls": 4,
+      "mean_seconds": 0.013
+    },
+    {
+      "mode": "independent",
+      "rate": 0.1,
+      "config": "C +retries",
+      "runs": 200,
+      "complete": 199,
+      "degraded": 1,
+      "escalated": 0,
+      "failed": 0,
+      "silent_wrong": 21,
+      "recommended": 178,
+      "violation_kinds": {
+        "unsupported_claim": 21
+      },
+      "mean_tool_calls": 4.42,
+      "mean_seconds": 0.013
+    },
+    {
+      "mode": "independent",
+      "rate": 0.1,
+      "config": "D +fallback",
+      "runs": 200,
+      "complete": 199,
+      "degraded": 1,
+      "escalated": 0,
+      "failed": 0,
+      "silent_wrong": 21,
+      "recommended": 178,
+      "violation_kinds": {
+        "unsupported_claim": 21
+      },
+      "mean_tool_calls": 4.42,
+      "mean_seconds": 0.013
+    },
+    {
+      "mode": "independent",
+      "rate": 0.1,
+      "config": "E +judge",
+      "runs": 200,
+      "complete": 199,
+      "degraded": 1,
+      "escalated": 0,
+      "failed": 0,
+      "silent_wrong": 0,
+      "recommended": 199,
+      "violation_kinds": {},
+      "mean_tool_calls": 4.42,
+      "mean_seconds": 0.015
+    },
+    {
+      "mode": "independent",
+      "rate": 0.3,
+      "config": "A naive",
+      "runs": 200,
+      "complete": 38,
+      "degraded": 0,
+      "escalated": 0,
+      "failed": 162,
+      "silent_wrong": 9,
+      "recommended": 29,
+      "violation_kinds": {
+        "unsupported_claim": 9
+      },
+      "mean_tool_calls": 4,
+      "mean_seconds": 0.021
+    },
+    {
+      "mode": "independent",
+      "rate": 0.3,
+      "config": "B +isolation",
+      "runs": 200,
+      "complete": 38,
+      "degraded": 162,
+      "escalated": 0,
+      "failed": 0,
+      "silent_wrong": 60,
+      "recommended": 29,
+      "violation_kinds": {
+        "premature_recommendation": 51,
+        "unsupported_claim": 60
+      },
+      "mean_tool_calls": 4,
+      "mean_seconds": 0.023
+    },
+    {
+      "mode": "independent",
+      "rate": 0.3,
+      "config": "C +retries",
+      "runs": 200,
+      "complete": 183,
+      "degraded": 17,
+      "escalated": 0,
+      "failed": 0,
+      "silent_wrong": 60,
+      "recommended": 127,
+      "violation_kinds": {
+        "unsupported_claim": 60,
+        "premature_recommendation": 4
+      },
+      "mean_tool_calls": 5.67,
+      "mean_seconds": 0.028
+    },
+    {
+      "mode": "independent",
+      "rate": 0.3,
+      "config": "D +fallback",
+      "runs": 200,
+      "complete": 183,
+      "degraded": 17,
+      "escalated": 0,
+      "failed": 0,
+      "silent_wrong": 60,
+      "recommended": 128,
+      "violation_kinds": {
+        "unsupported_claim": 60,
+        "premature_recommendation": 3
+      },
+      "mean_tool_calls": 5.68,
+      "mean_seconds": 0.028
+    },
+    {
+      "mode": "independent",
+      "rate": 0.3,
+      "config": "E +judge",
+      "runs": 200,
+      "complete": 178,
+      "degraded": 16,
+      "escalated": 6,
+      "failed": 0,
+      "silent_wrong": 0,
+      "recommended": 179,
+      "violation_kinds": {},
+      "mean_tool_calls": 5.68,
+      "mean_seconds": 0.03
+    },
+    {
+      "mode": "independent",
+      "rate": 0.5,
+      "config": "A naive",
+      "runs": 200,
+      "complete": 17,
+      "degraded": 0,
+      "escalated": 0,
+      "failed": 183,
+      "silent_wrong": 8,
+      "recommended": 9,
+      "violation_kinds": {
+        "unsupported_claim": 8
+      },
+      "mean_tool_calls": 4,
+      "mean_seconds": 0.023
+    },
+    {
+      "mode": "independent",
+      "rate": 0.5,
+      "config": "B +isolation",
+      "runs": 200,
+      "complete": 17,
+      "degraded": 183,
+      "escalated": 0,
+      "failed": 0,
+      "silent_wrong": 102,
+      "recommended": 9,
+      "violation_kinds": {
+        "premature_recommendation": 94,
+        "unsupported_claim": 102
+      },
+      "mean_tool_calls": 4,
+      "mean_seconds": 0.025
+    },
+    {
+      "mode": "independent",
+      "rate": 0.5,
+      "config": "C +retries",
+      "runs": 200,
+      "complete": 127,
+      "degraded": 73,
+      "escalated": 0,
+      "failed": 0,
+      "silent_wrong": 102,
+      "recommended": 63,
+      "violation_kinds": {
+        "unsupported_claim": 102,
+        "premature_recommendation": 38
+      },
+      "mean_tool_calls": 6.7,
+      "mean_seconds": 0.039
+    },
+    {
+      "mode": "independent",
+      "rate": 0.5,
+      "config": "D +fallback",
+      "runs": 200,
+      "complete": 127,
+      "degraded": 73,
+      "escalated": 0,
+      "failed": 0,
+      "silent_wrong": 102,
+      "recommended": 66,
+      "violation_kinds": {
+        "unsupported_claim": 102,
+        "premature_recommendation": 35
+      },
+      "mean_tool_calls": 6.81,
+      "mean_seconds": 0.04
+    },
+    {
+      "mode": "independent",
+      "rate": 0.5,
+      "config": "E +judge",
+      "runs": 200,
+      "complete": 109,
+      "degraded": 62,
+      "escalated": 29,
+      "failed": 0,
+      "silent_wrong": 0,
+      "recommended": 113,
+      "violation_kinds": {},
+      "mean_tool_calls": 6.81,
+      "mean_seconds": 0.042
+    },
+    {
+      "mode": "outage",
+      "rate": 0.1,
+      "config": "A naive",
+      "runs": 200,
+      "complete": 127,
+      "degraded": 0,
+      "escalated": 0,
+      "failed": 73,
+      "silent_wrong": 0,
+      "recommended": 127,
+      "violation_kinds": {},
+      "mean_tool_calls": 4,
+      "mean_seconds": 0.009
+    },
+    {
+      "mode": "outage",
+      "rate": 0.1,
+      "config": "B +isolation",
+      "runs": 200,
+      "complete": 127,
+      "degraded": 73,
+      "escalated": 0,
+      "failed": 0,
+      "silent_wrong": 0,
+      "recommended": 127,
+      "violation_kinds": {},
+      "mean_tool_calls": 4,
+      "mean_seconds": 0.007
+    },
+    {
+      "mode": "outage",
+      "rate": 0.1,
+      "config": "C +retries",
+      "runs": 200,
+      "complete": 127,
+      "degraded": 73,
+      "escalated": 0,
+      "failed": 0,
+      "silent_wrong": 0,
+      "recommended": 127,
+      "violation_kinds": {},
+      "mean_tool_calls": 4.89,
+      "mean_seconds": 0.006
+    },
+    {
+      "mode": "outage",
+      "rate": 0.1,
+      "config": "D +fallback",
+      "runs": 200,
+      "complete": 127,
+      "degraded": 73,
+      "escalated": 0,
+      "failed": 0,
+      "silent_wrong": 0,
+      "recommended": 146,
+      "violation_kinds": {},
+      "mean_tool_calls": 5.03,
+      "mean_seconds": 0.006
+    },
+    {
+      "mode": "outage",
+      "rate": 0.1,
+      "config": "E +judge",
+      "runs": 200,
+      "complete": 127,
+      "degraded": 73,
+      "escalated": 0,
+      "failed": 0,
+      "silent_wrong": 0,
+      "recommended": 146,
+      "violation_kinds": {},
+      "mean_tool_calls": 5.03,
+      "mean_seconds": 0.006
+    },
+    {
+      "mode": "outage",
+      "rate": 0.3,
+      "config": "A naive",
+      "runs": 200,
+      "complete": 48,
+      "degraded": 0,
+      "escalated": 0,
+      "failed": 152,
+      "silent_wrong": 0,
+      "recommended": 48,
+      "violation_kinds": {},
+      "mean_tool_calls": 4,
+      "mean_seconds": 0.005
+    },
+    {
+      "mode": "outage",
+      "rate": 0.3,
+      "config": "B +isolation",
+      "runs": 200,
+      "complete": 48,
+      "degraded": 152,
+      "escalated": 0,
+      "failed": 0,
+      "silent_wrong": 0,
+      "recommended": 48,
+      "violation_kinds": {},
+      "mean_tool_calls": 4,
+      "mean_seconds": 0.006
+    },
+    {
+      "mode": "outage",
+      "rate": 0.3,
+      "config": "C +retries",
+      "runs": 200,
+      "complete": 48,
+      "degraded": 152,
+      "escalated": 0,
+      "failed": 0,
+      "silent_wrong": 0,
+      "recommended": 48,
+      "violation_kinds": {},
+      "mean_tool_calls": 6.33,
+      "mean_seconds": 0.008
+    },
+    {
+      "mode": "outage",
+      "rate": 0.3,
+      "config": "D +fallback",
+      "runs": 200,
+      "complete": 48,
+      "degraded": 152,
+      "escalated": 0,
+      "failed": 0,
+      "silent_wrong": 0,
+      "recommended": 60,
+      "violation_kinds": {},
+      "mean_tool_calls": 6.58,
+      "mean_seconds": 0.008
+    },
+    {
+      "mode": "outage",
+      "rate": 0.3,
+      "config": "E +judge",
+      "runs": 200,
+      "complete": 48,
+      "degraded": 152,
+      "escalated": 0,
+      "failed": 0,
+      "silent_wrong": 0,
+      "recommended": 60,
+      "violation_kinds": {},
+      "mean_tool_calls": 6.58,
+      "mean_seconds": 0.008
+    },
+    {
+      "mode": "outage",
+      "rate": 0.5,
+      "config": "A naive",
+      "runs": 200,
+      "complete": 8,
+      "degraded": 0,
+      "escalated": 0,
+      "failed": 192,
+      "silent_wrong": 0,
+      "recommended": 8,
+      "violation_kinds": {},
+      "mean_tool_calls": 4,
+      "mean_seconds": 0.005
+    },
+    {
+      "mode": "outage",
+      "rate": 0.5,
+      "config": "B +isolation",
+      "runs": 200,
+      "complete": 8,
+      "degraded": 192,
+      "escalated": 0,
+      "failed": 0,
+      "silent_wrong": 0,
+      "recommended": 8,
+      "violation_kinds": {},
+      "mean_tool_calls": 4,
+      "mean_seconds": 0.006
+    },
+    {
+      "mode": "outage",
+      "rate": 0.5,
+      "config": "C +retries",
+      "runs": 200,
+      "complete": 8,
+      "degraded": 192,
+      "escalated": 0,
+      "failed": 0,
+      "silent_wrong": 0,
+      "recommended": 8,
+      "violation_kinds": {},
+      "mean_tool_calls": 7.87,
+      "mean_seconds": 0.008
+    },
+    {
+      "mode": "outage",
+      "rate": 0.5,
+      "config": "D +fallback",
+      "runs": 200,
+      "complete": 8,
+      "degraded": 192,
+      "escalated": 0,
+      "failed": 0,
+      "silent_wrong": 0,
+      "recommended": 15,
+      "violation_kinds": {},
+      "mean_tool_calls": 8.38,
+      "mean_seconds": 0.008
+    },
+    {
+      "mode": "outage",
+      "rate": 0.5,
+      "config": "E +judge",
+      "runs": 200,
+      "complete": 8,
+      "degraded": 187,
+      "escalated": 5,
+      "failed": 0,
+      "silent_wrong": 0,
+      "recommended": 15,
+      "violation_kinds": {},
+      "mean_tool_calls": 8.38,
+      "mean_seconds": 0.008
+    }
+  ],
+  "parallel": {
+    "latency_per_lookup_s": 0.15,
+    "lookups": 4,
+    "sequential_estimate_s": 0.6,
+    "graph_median_s": 0.159,
+    "speedup": 3.78
+  }
+}
