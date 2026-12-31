@@ -5,7 +5,7 @@ Likelihood and impact are my judgement for a deployment that used this design wi
 | ID | Risk | L | I | Mitigation in this repo | Status |
 |---|---|---|---|---|---|
 | R1 | **Abandoned hung threads accumulate** under a sustained outage (a timed-out call cannot be killed) | M | M | Bounded attempts per worker; threads end on their own | Open: use client-side timeouts or a separate process in production |
-| R2 | **The Judge passes a well-cited but wrong argument.** It checks structure, not reasoning | M | H | Recommendation is recomputed from the rule and compared; values are compared with evidence | Partly mitigated; a semantic judge is not built |
+| R2 | **The Judge passes a well-cited but wrong argument.** It checks structure, not reasoning, and compares each claim's value, not its wording | M | H | Recommendation is recomputed from the rule and compared; values are compared with evidence | Partly mitigated; a semantic judge is not built |
 | R3 | **The overclaim rate in the results is injected**, not measured, so "0% silent wrong" is not a claim about real models | H | M | Stated in README and RESULTS; the auditor is independent | Documented limit |
 | R4 | **A tool returns well-formed wrong facts** (stale or corrupted upstream). Schema validation passes, the Judge trusts it | M | H | None beyond schema validation | Open: needs source checksums, cross-source checks or anomaly rules |
 | R5 | **Stale cache has no maximum age.** A 95-day-old price is used (and labelled) | M | M | Labelled `[DESACTUALIZADO: N días]`; Judge enforces the label; run is `degraded` | Open: add `max_cache_age_days` with a policy owner |

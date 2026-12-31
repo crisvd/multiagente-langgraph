@@ -42,7 +42,7 @@ Issues: SLA breached (+1), price more than 10% above market (+1), more than 25% 
 
 ## Checkpointing
 
-`make_checkpointer(path)` returns a LangGraph `SqliteSaver`. One question = one `thread_id`. `run(..., resume=True)` continues from the last saved superstep. The file contains the whole run state (questions, evidence, drafts): treat it as business data (retention, access, encryption).
+`make_checkpointer(path)` returns a LangGraph `SqliteSaver`. One question = one `thread_id` (a new unique one unless you pass it; `Report.thread_id` returns it, for resuming). `run(..., resume=True)` continues from the last saved superstep. The file contains the whole run state (questions, evidence, drafts): treat it as business data (retention, access, encryption).
 
 ## Evaluation (`python -m multiagente evals`)
 

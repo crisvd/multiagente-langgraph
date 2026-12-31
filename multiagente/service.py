@@ -2,9 +2,9 @@
 resumed from its last checkpoint."""
 from __future__ import annotations
 
-import itertools
 import sqlite3
 import time
+import uuid
 from dataclasses import dataclass, field
 
 from langgraph.checkpoint.sqlite import SqliteSaver
@@ -12,8 +12,6 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 from .faults import FaultPlan
 from .graph import build_graph
 from .resilience import Config
-
-_ids = itertools.count(1)
 
 
 @dataclass
@@ -28,6 +26,7 @@ class Report:
     elapsed_s: float = 0.0
     error: str | None = None
     vendor: str | None = None
+    thread_id: str | None = None      # what `run(..., resume=True)` needs after a crash
 
     @property
     def tool_attempts(self) -> int:
@@ -53,7 +52,7 @@ def run(question: str, *, faults: FaultPlan | None = None, config: Config | None
     cfg = config or Config()
     faults = faults or FaultPlan()
     graph = graph or build_graph(cfg, faults, checkpointer)
-    thread = thread_id or f"q{next(_ids)}"
+    thread = thread_id or f"q-{uuid.uuid4().hex}"      # unique across processes: a reused id would inherit an old run's state
     conf = {"configurable": {"thread_id": thread}} if checkpointer is not None else None
     t0 = time.perf_counter()
     try:
@@ -61,7 +60,10 @@ def run(question: str, *, faults: FaultPlan | None = None, config: Config | None
     except Exception as ex:  # noqa: BLE001
         partial = graph.get_state(conf).values if checkpointer is not None else {}
         rep = _report(partial, time.perf_counter() - t0)
+        rep.thread_id = thread
         rep.status, rep.error = "failed", f"{type(ex).__name__}: {ex}"
         rep.answer = rep.answer or f"La ejecución falló: {rep.error}"
         return rep
-    return _report(state, time.perf_counter() - t0)
+    rep = _report(state, time.perf_counter() - t0)
+    rep.thread_id = thread
+    return rep

@@ -3,6 +3,9 @@
     python -m unittest discover -s tests -v
 """
 import operator
+import os
+import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -369,6 +372,22 @@ class CheckpointTests(unittest.TestCase):
         a = run(Q, config=FAST, checkpointer=cp, thread_id="a")
         b = run("¿Conviene renovar con Facturación Sur?", config=FAST, checkpointer=cp, thread_id="b")
         self.assertNotEqual(a.answer, b.answer)
+
+    def test_a_second_process_on_the_same_file_starts_from_zero(self):
+        db = str(Path(tempfile.mkdtemp()) / "cp.sqlite")
+        code = ("import sys; from multiagente.service import run, make_checkpointer; "
+                "r = run(sys.argv[2], checkpointer=make_checkpointer(sys.argv[1])); print(r.rounds, len(r.results), r.thread_id)")
+        env = {**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parent.parent), "PYTHONUTF8": "1"}
+        out = [subprocess.run([sys.executable, "-c", code, db, Q], env=env, capture_output=True, text=True, check=True).stdout.split()
+               for _ in range(2)]
+        self.assertEqual([o[:2] for o in out], [["1", "4"], ["1", "4"]])      # not 2 rounds and 8 results
+        self.assertNotEqual(out[0][2], out[1][2])
+
+    def test_a_crashed_run_can_be_resumed_with_the_thread_id_of_its_report(self):
+        faults, cp = FaultPlan.parse("synth=crash"), make_checkpointer()
+        first = run(Q, faults=faults, config=FAST, checkpointer=cp)
+        self.assertEqual(first.status, "failed")
+        self.assertEqual(run(Q, faults=faults, config=FAST, checkpointer=cp, thread_id=first.thread_id, resume=True).status, "complete")
 
     def test_simulated_crash_is_a_runtime_error(self):
         self.assertTrue(issubclass(SimulatedCrash, RuntimeError))

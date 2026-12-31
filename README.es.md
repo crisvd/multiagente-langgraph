@@ -13,6 +13,17 @@ Un pipeline **Planner → Workers en paralelo → Judge** sobre LangGraph, hecho
 * **El aislamiento pesa más que todo.** **Solo el Judge elimina las respuestas falsas.** Los reintentos ayudan con fallas transitorias independientes, pero frente a una caída total no aportan nada. El respaldo en caché aporta poco (solo 1 de 4 dimensiones lo tiene).
 * El fan-out paralelo: 4 consultas de 0,15 s toman 0,16 s en vez de 0,6 s.
 
-**Lo que NO demuestra:** que los borradores inventados se inyectan con la misma tasa que las demás fallas, así que las tablas muestran qué atrapa cada mecanismo y no con qué frecuencia alucina un modelo real. El Judge verifica estructura, no la calidad de un argumento, y confía en las herramientas. Los datos son sintéticos.
+**Lo que NO demuestra:** que los borradores inventados se inyectan con la misma tasa que las demás fallas, así que las tablas muestran qué atrapa cada mecanismo y no con qué frecuencia alucina un modelo real. El Judge (y el auditor) comparan el valor de cada afirmación con su evidencia, no la redacción: una frase que contradiga su propio valor pasaría. Tampoco evalúa la calidad de un argumento, y confía en las herramientas. Los datos son sintéticos.
+
+**Uso:**
+
+```bash
+git clone https://github.com/crisvd/multiagente-langgraph && cd multiagente-langgraph
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python -m multiagente ask "¿Conviene renovar con Nube Andes?" --trace
+python -m multiagente crash-demo
+python -m unittest discover -s tests                  # 63 tests
+```
 
 Detalle, decisiones y límites: [README.md](README.md), [docs/DECISIONS.md](docs/DECISIONS.md), [docs/risk-matrix.md](docs/risk-matrix.md).

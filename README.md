@@ -33,6 +33,8 @@ The roles are **deterministic rule-based functions, not language models**: no co
 Try it (Windows/Linux, Python 3.10+):
 
 ```bash
+git clone https://github.com/crisvd/multiagente-langgraph && cd multiagente-langgraph
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python -m multiagente ask "¿Conviene renovar con Nube Andes?" --trace
 python -m multiagente ask "¿Conviene renovar con Nube Andes?" --faults "market:primary=timeout,crash,garbage;contract:primary=crash;synth=overclaim" --trace
@@ -76,7 +78,7 @@ What the ablation says:
 ## What this does NOT prove
 
 * The Synthesizer's invented claims are **injected** at the same rate as other faults. The tables show what each mechanism catches, not how often a real language model hallucinates.
-* The Judge checks **structure** (every claim cites existing evidence, values match, gaps are disclosed, the recommendation follows the rule). It cannot tell whether a correct-looking sentence is a good argument, and it trusts the tools: a tool that returns well-formed **wrong** facts passes everything (risk R4 in [docs/risk-matrix.md](docs/risk-matrix.md)).
+* The Judge checks **structure** (every claim cites existing evidence, values match, gaps are disclosed, the recommendation follows the rule). The value it compares is the claim's `value` field, not its wording: a sentence that contradicts its own correct value ("meets the SLA" over a breach) passes both the Judge and the auditor, so an LLM-written Synthesizer would need a check on the text too. It cannot tell whether a correct-looking sentence is a good argument, and it trusts the tools: a tool that returns well-formed **wrong** facts passes everything (risk R4 in [docs/risk-matrix.md](docs/risk-matrix.md)).
 * The data is synthetic; the vendors do not exist. The recommendation rule is a demonstration, not procurement advice.
 * One process, one machine. No distributed workers, no rate limiting, no real network.
 * 200 runs per cell: each percentage has a 95% interval of about ±6 points near 30%. All configurations use the same seeds, so the gaps between rows are tighter than that, but a small one (D vs C: 6 points) is suggestive, not established.
@@ -92,13 +94,13 @@ multiagente/   tools.py       the four lookups + the decision rule
                service.py     run / resume, SQLite checkpointer
                evals.py       scenarios + chaos ablation + independent auditor
                trace.py       events -> readable timeline
-tests/         61 tests (incl. one per Judge check, crash/resume, and mutation-checked)
+tests/         63 tests (incl. one per Judge check, crash/resume, and mutation-checked)
 docs/          DECISIONS, CONFIGURATION, enterprise-qa, risk-matrix
 reports/       RESULTS.md, results.json (generated)
 ```
 
 ```bash
-python -m unittest discover -s tests -v     # 61 tests, ~40 s
+python -m unittest discover -s tests -v     # 63 tests, ~40 s
 python -m multiagente scenarios             # exit 1 if any scenario deviates from its prediction
 python -m multiagente evals --n 200         # rewrites reports/
 ```
